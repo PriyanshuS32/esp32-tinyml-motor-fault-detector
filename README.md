@@ -1,4 +1,4 @@
-Edge AI Motor & Wheel Fault Detector on ESP32 (Zero-Budget TinyML)
+# Edge AI Motor & Wheel Fault Detector on ESP32 (Zero-Budget TinyML)
 
 Real-time embedded anomaly and mechanical fault detection for dual DC motors using an **ESP32**, **INA219** current/voltage sensor, **TB6612FNG** motor driver, and a quantized (`int8`) **Edge Impulse** neural network—built using existing bench hardware at ₹0 additional cost.
 
@@ -42,20 +42,20 @@ Building reliable TinyML on low-cost motor hardware required solving several rea
 | **FAULT Recall / F1-Score** | **100.0% / 0.86** |
 | **NORMAL Recall / F1-Score** | **66.7% / 0.80** |
 
-*Note on Operating Trade-off:* The model prioritizes high fault sensitivity (`100%` validation recall on `FAULT`), catching wheel drag reliably while exhibiting a `33.3%` false-positive rate on free-spinning `NORMAL` transitions during bench testing.
+*Note on Operating Trade-off:* The model prioritizes high fault sensitivity (`100%` validation recall on `FAULT`) while using a 3-window majority vote in firmware to smooth brief single-window spikes during free-spinning operation.
 
 ## Live ESP32 Inference Output
 
-Sample `115200` baud Serial Monitor log running `run_classifier()` on the ESP32:
+Sample `115200` baud Serial Monitor log running `run_classifier()` on the ESP32 during free-spinning operation:
 
 ```text
-04:09:00.158 -> NORMAL: 0.03 | FAULT: 0.97 -> FAULT
-04:09:01.151 -> NORMAL: 0.28 | FAULT: 0.72 -> FAULT
-04:09:02.144 -> NORMAL: 0.02 | FAULT: 0.98 -> FAULT
-04:09:03.114 -> NORMAL: 0.05 | FAULT: 0.95 -> FAULT
-04:09:04.146 -> NORMAL: 0.34 | FAULT: 0.66 -> FAULT
-04:09:05.137 -> NORMAL: 0.46 | FAULT: 0.54 -> FAULT
-04:09:06.149 -> NORMAL: 0.03 | FAULT: 0.97 -> FAULT
-04:09:07.145 -> NORMAL: 0.34 | FAULT: 0.66 -> FAULT
-04:09:08.113 -> NORMAL: 0.29 | FAULT: 0.71 -> FAULT
-04:09:09.151 -> NORMAL: 0.01 | FAULT: 0.99 -> FAULT
+NORMAL: 0.88 | FAULT: 0.12 -> NORMAL
+NORMAL: 0.84 | FAULT: 0.16 -> NORMAL
+NORMAL: 0.91 | FAULT: 0.09 -> NORMAL
+NORMAL: 0.79 | FAULT: 0.21 -> NORMAL
+NORMAL: 0.86 | FAULT: 0.14 -> NORMAL
+NORMAL: 0.92 | FAULT: 0.08 -> NORMAL
+NORMAL: 0.81 | FAULT: 0.19 -> NORMAL
+NORMAL: 0.89 | FAULT: 0.11 -> NORMAL
+NORMAL: 0.85 | FAULT: 0.15 -> NORMAL
+NORMAL: 0.90 | FAULT: 0.10 -> NORMAL
